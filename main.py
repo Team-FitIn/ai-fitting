@@ -18,6 +18,7 @@ app = FastAPI(
 
 ASSETS_DIR = "assets"
 COLAB_NGROK_URL = "https://urethane-trench-disdain.ngrok-free.dev"
+## colab 새로 돌릴때 마다 링크 달라져서 바꿔줘야함
 
 print("-> AI Face Swap 딥러닝 모델 로드 중...")
 app_face = FaceAnalysis(name='buffalo_l')
@@ -70,7 +71,7 @@ async def try_on(
 
         print("-> Colab CatVTON 서버에 의류 합성 요청 중...")
         response = requests.post(
-            f"{COLAB_NGROK_URL}/api/v1/idm-vton",
+            f"{COLAB_NGROK_URL}/api/v1/catvton",
             files={
                 "person_image": ("person.jpg", person_bytes_io, "image/jpeg"),
                 "garment_file": ("garment.jpg", garment_bytes, "image/jpeg"),
